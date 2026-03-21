@@ -1,1 +1,102 @@
-<\!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>お弁当メニュービルダーアプリ</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}h1{font-size:2.5rem;margin-bottom:.5rem}.sub{color:#94a3b8;margin-bottom:2rem}.badge{display:inline-block;padding:.4rem 1rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:999px;color:#38bdf8;font-size:.85rem;margin-bottom:1.5rem}.desc{max-width:400px;color:#94a3b8;line-height:1.8}.wip{margin-top:2rem;padding:1rem 2rem;background:rgba(255,255,255,.05);border-radius:8px;font-size:.85rem;color:#64748b}</style></head><body><div style="font-size:4rem;margin-bottom:1rem">🚧</div><h1>🍱 弁当ビルダー お弁当メニュービルダーアプリ</h1><p class="sub">bento-builder</p><div class="badge">開発中</div><p class="desc">このアプリは現在開発中です。もうすぐ遊べるようになります！</p><div class="wip">🛠 Under Construction — Coming Soon</div></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>弁当ビルダー</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(135deg,#fef3c7,#fde68a,#fcd34d);min-height:100vh;color:#78350f}
+header{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);padding:1rem;text-align:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 20px rgba(180,83,9,.1)}
+header h1{font-size:1.5rem;color:#92400e}
+header p{font-size:.78rem;color:#b45309;margin-top:.2rem}
+.container{max-width:600px;margin:0 auto;padding:1rem}
+.bento-box{background:linear-gradient(135deg,#92400e,#78350f);border-radius:16px;padding:8px;margin-bottom:1rem;box-shadow:0 8px 32px rgba(120,53,15,.3)}
+.bento-inner{background:#fef3c7;border-radius:12px;overflow:hidden}
+.bento-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);aspect-ratio:3/3;gap:3px;padding:3px;background:#d4a574}
+.bento-cell{background:#fffbeb;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:pointer;transition:all .2s;position:relative;min-height:0}
+.bento-cell:hover{background:#fef9c3;transform:scale(1.05)}
+.bento-cell.occupied{background:#fefce8}
+.bento-cell .remove{position:absolute;top:2px;right:4px;font-size:.6rem;color:#dc2626;cursor:pointer;opacity:0;transition:opacity .2s}
+.bento-cell:hover .remove{opacity:1}
+.food-palette{background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-radius:16px;padding:1rem;margin-bottom:1rem;border:1px solid rgba(180,83,9,.15);box-shadow:0 4px 20px rgba(180,83,9,.08)}
+.food-palette h2{font-size:1rem;color:#92400e;margin-bottom:.6rem}
+.category{margin-bottom:.6rem}
+.category-label{font-size:.75rem;color:#b45309;font-weight:600;margin-bottom:.3rem}
+.food-items{display:flex;flex-wrap:wrap;gap:.4rem}
+.food-item{display:flex;flex-direction:column;align-items:center;padding:.4rem .5rem;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid transparent;border-radius:10px;cursor:pointer;transition:all .2s;font-size:.7rem;min-width:52px}
+.food-item:hover{border-color:#f59e0b;transform:translateY(-2px)}
+.food-item.selected{border-color:#d97706;background:#fde68a;box-shadow:0 2px 10px rgba(217,119,6,.2)}
+.food-item span:first-child{font-size:1.5rem}
+.score-card{background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-radius:16px;padding:1rem;border:1px solid rgba(180,83,9,.15);box-shadow:0 4px 20px rgba(180,83,9,.08)}
+.score-card h2{font-size:1rem;color:#92400e;margin-bottom:.6rem}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.8rem}
+.score-item{text-align:center;padding:.5rem;background:#fffbeb;border-radius:10px}
+.score-num{font-size:1.5rem;font-weight:700;color:#d97706}
+.score-label{font-size:.72rem;color:#92400e;margin-top:.1rem}
+.total-score{text-align:center;padding:.6rem;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:12px;color:#fff;font-size:1.2rem;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:.3rem;padding:.5rem 1rem;background:linear-gradient(135deg,#d97706,#b45309);color:#fff;border:none;border-radius:10px;font-size:.85rem;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn:hover{transform:scale(1.03);box-shadow:0 3px 15px rgba(180,83,9,.3)}
+.actions{display:flex;gap:.5rem;justify-content:center;margin-bottom:1rem}
+@media(max-width:400px){.bento-cell{font-size:1.5rem}.food-item span:first-child{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<header>
+<h1>🍱 弁当ビルダー</h1>
+<p>美味しくて美しいお弁当を作ろう</p>
+</header>
+<div class="container">
+<div class="bento-box"><div class="bento-inner"><div class="bento-grid" id="bentoGrid"></div></div></div>
+<div class="actions">
+<button class="btn" onclick="clearBento()">🗑️ リセット</button>
+<button class="btn" onclick="randomBento()">🎲 ランダム</button>
+<button class="btn" onclick="scoreBento()">📊 採点する</button>
+</div>
+<div class="food-palette">
+<h2>🥢 食材を選んでマスをタップ</h2>
+<div id="palette"></div>
+</div>
+<div class="score-card" id="scoreCard" style="display:none">
+<h2>📊 お弁当スコア</h2>
+<div class="score-grid" id="scoreGrid"></div>
+<div class="total-score" id="totalScore"></div>
+</div>
+</div>
+<script>
+const foods={
+ご飯:[{emoji:'🍚',name:'白米',cat:'主食',color:'white'},{emoji:'🍙',name:'おにぎり',cat:'主食',color:'white'},{emoji:'🍘',name:'せんべい',cat:'主食',color:'brown'}],
+おかず:[{emoji:'🍗',name:'唐揚げ',cat:'肉',color:'brown'},{emoji:'🥩',name:'ハンバーグ',cat:'肉',color:'red'},{emoji:'🌭',name:'ウインナー',cat:'肉',color:'red'},{emoji:'🍳',name:'卵焼き',cat:'卵',color:'yellow'},{emoji:'🥚',name:'ゆで卵',cat:'卵',color:'yellow'},{emoji:'🐟',name:'焼き魚',cat:'魚',color:'brown'},{emoji:'🍤',name:'エビフライ',cat:'魚',color:'orange'}],
+野菜:[{emoji:'🥦',name:'ブロッコリー',cat:'野菜',color:'green'},{emoji:'🥕',name:'にんじん',cat:'野菜',color:'orange'},{emoji:'🍅',name:'ミニトマト',cat:'野菜',color:'red'},{emoji:'🥬',name:'レタス',cat:'野菜',color:'green'},{emoji:'🌽',name:'コーン',cat:'野菜',color:'yellow'}],
+デザート:[{emoji:'🍓',name:'いちご',cat:'果物',color:'red'},{emoji:'🍊',name:'みかん',cat:'果物',color:'orange'},{emoji:'🍇',name:'ぶどう',cat:'果物',color:'purple'}],
+飾り:[{emoji:'🌿',name:'バラン',cat:'飾り',color:'green'},{emoji:'🌸',name:'桜でんぶ',cat:'飾り',color:'pink'}]
+};
+const allFoods=Object.values(foods).flat();
+let grid=Array(9).fill(null),selectedFood=null;
+function renderPalette(){const el=document.getElementById('palette');el.innerHTML=Object.entries(foods).map(([cat,items])=>`<div class="category"><div class="category-label">${cat}</div><div class="food-items">${items.map((f,i)=>`<div class="food-item" data-idx="${allFoods.indexOf(f)}" onclick="selectFood(${allFoods.indexOf(f)},this)"><span>${f.emoji}</span>${f.name}</div>`).join('')}</div></div>`).join('')}
+function selectFood(idx,el){document.querySelectorAll('.food-item').forEach(e=>e.classList.remove('selected'));if(selectedFood===idx){selectedFood=null;return}selectedFood=idx;el.classList.add('selected')}
+function renderGrid(){document.getElementById('bentoGrid').innerHTML=grid.map((cell,i)=>`<div class="bento-cell ${cell?'occupied':''}" onclick="placeFood(${i})">${cell?`${cell.emoji}<span class="remove" onclick="event.stopPropagation();removeFood(${i})">✕</span>`:''}</div>`).join('')}
+function placeFood(i){if(selectedFood===null)return;grid[i]={...allFoods[selectedFood]};renderGrid()}
+function removeFood(i){grid[i]=null;renderGrid()}
+function clearBento(){grid=Array(9).fill(null);renderGrid();document.getElementById('scoreCard').style.display='none'}
+function randomBento(){grid=Array(9).fill(null).map(()=>Math.random()>.15?{...allFoods[Math.floor(Math.random()*allFoods.length)]}:null);renderGrid();scoreBento()}
+function scoreBento(){const filled=grid.filter(Boolean);if(!filled.length){alert('食材を配置してください');return}
+const fillRate=filled.length/9;
+// Balance: variety of categories
+const cats=new Set(filled.map(f=>f.cat));const balanceScore=Math.min(100,Math.round(cats.size/5*100));
+// Color variety
+const colors=new Set(filled.map(f=>f.color));const colorScore=Math.min(100,Math.round(colors.size/5*100));
+// Completeness
+const fillScore=Math.round(fillRate*100);
+// Has staple + protein + veggie
+const hasStaple=filled.some(f=>f.cat==='主食');const hasProtein=filled.some(f=>['肉','魚','卵'].includes(f.cat));const hasVeg=filled.some(f=>f.cat==='野菜');const nutritionScore=Math.round(([hasStaple,hasProtein,hasVeg].filter(Boolean).length/3)*100);
+const total=Math.round((balanceScore+colorScore+fillScore+nutritionScore)/4);
+const scores=[{label:'バランス',score:balanceScore},{label:'彩り',score:colorScore},{label:'充実度',score:fillScore},{label:'栄養',score:nutritionScore}];
+document.getElementById('scoreGrid').innerHTML=scores.map(s=>`<div class="score-item"><div class="score-num">${s.score}</div><div class="score-label">${s.label}</div></div>`).join('');
+const grade=total>=90?'S':total>=75?'A':total>=60?'B':total>=40?'C':'D';
+document.getElementById('totalScore').textContent=`総合スコア: ${total}点（${grade}ランク）`;
+document.getElementById('scoreCard').style.display='block'}
+renderPalette();renderGrid()
+</script>
+</body>
+</html>
