@@ -19,3 +19,11 @@ open index.html
 
 - ブラウザだけで完結する弁当ビルダーアプリ
 - データはlocalStorageに保存（該当する場合）
+
+## デモ
+
+https://toukanno.github.io/bento-builder/
+
+## ライセンス
+
+[MIT License](LICENSE)
